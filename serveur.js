@@ -1,8 +1,10 @@
 // Ici, je code mon serveur
 
 // j'importe le packtage (module) http. le module HTTPest stocké dans la variable http.
-let http = require ('http');
+const http = require ('http');
 
+
+const app = require('./app');
 //maintenant je crée mon serveur en utilisant le package HTTP
 const server = http.createServer((req, res)=> {
     res.end('Bonjour je suis le serveur!')
