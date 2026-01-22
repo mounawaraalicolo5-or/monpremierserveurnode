@@ -1,17 +1,31 @@
-// Ici, je code mon serveur
+// Ici, je code mon serveur0
 
-// j'importe le packtage (module) http. le module HTTPest stocké dans la variable http.
-const http = require ('http');
+/**
+ * J'importe le package (module) http. Le module HTTP est stocké dans la variable http.
+ * L'instruction require() permet d'importer le module.
+ */ 
+const http = require('http');
 
-
+// j'importe l'application express app.js
 const app = require('./app');
-//maintenant je crée mon serveur en utilisant le package HTTP
-const server = http.createServer((req, res)=> {
-    res.end('Bonjour je suis le serveur!')
+
+// Je configure le numéro du port utiliser dans le serveur
+app.set('port', 3000);
+
+//Je crée mon serveur en utilisant le package HTTP
+//req = requet, res = réponse
+
+const server = http.createServer(app);
+/*
+const server = http.createServer((req, res) => {
+    res.end("Bonjour, je suis le serveur !");
 });
+*/
 
-
-
-
-//je précise l'adresse er le port du serveur
-server.listen(3000);
+const date = new Date();
+// Je précise l'adresse et le port du serveur
+server.listen(3000,() => {
+    console.log("le serveur tourne sur le port 3000.");
+    console.log(date.toLocaleDateString());
+    console.log(date.toLocaleTimeString());
+});

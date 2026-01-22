@@ -1,28 +1,17 @@
-//ici, nous créons notre appication ExpresseJs
+// Icin nous créos notre application ExpressJs
 
-//j'importe le framework Exoressjs.
-const http = express('express');
+// j'importe le framewordk Expressjs.
+const express = require('express');
 
-//j'importe l'application  express app.Js
-const app = require('./app');
-
-app.use((req,res) => {
-    res.end("Bonjour je suis le serveur!");
-});
-
-app.set('port', 3000);
-//maintenant je crée mon serveur en utilisant la pavkage HTTP
-
- 
-const server = http.createServer(app);
-
-//const server =http.createServer(())
-//j'initialise une application express
+// J'initialise une application ExpressJs
 const app = express();
 
+app.use((req, res) => {
+    res.end("bonjour,je suis le serveur!");
+});
 
 /*
-j'initialise l'application express sous forme de module Ainsi,l'application app peut etre importée dans d'autre fichiers JS.
-
+j'exporte l'application express sous forme de module
+Ainsi, l'application app peut être importée dans d'autres fichiers JS.
 */
 module.exports = app;
